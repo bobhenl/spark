@@ -83,7 +83,7 @@ public class FabricSparkMod implements ModInitializer, SparkMinecraftMod {
     public void onServerCommandRegister(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext ctx, CommandSelection env) {
         // CommandRegistrationCallback.EVENT is called before the server is started (ServerLifecycleEvents.SERVER_STARTING),
         // so we register a delegating command here that will delegate to the active server plugin when the server is started.
-        CommandWithSuggestions<CommandSourceStack> command = CommandWithSuggestions.forwardingTo(() -> this.activeServerPlugin);
+        CommandWithSuggestions<CommandSourceStack> command = new CommandWithSuggestions.ForwardingServer(() -> this.activeServerPlugin);
         command.registerToCommandDispatcher(dispatcher, "spark");
     }
 
